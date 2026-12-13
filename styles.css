@@ -351,8 +351,14 @@ footer {
 }
 
 .course-main {
+    width: calc(100vw - 17rem);
+    max-width: none;
     height: 100vh;
-    margin-left: 17rem;
+    margin: 0 0 0 17rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
     display: grid;
     grid-template-rows: 3.5rem 0.25rem minmax(0, 1fr) 5.25rem;
     background: var(--surface);
@@ -437,9 +443,9 @@ footer {
 }
 
 .course-content {
-    max-width: 70rem;
+    max-width: none;
     width: 100%;
-    margin: 0 auto;
+    margin: 0;
     padding: 2.5rem clamp(2.5rem, 5vw, 5rem) 1.5rem;
     overflow: hidden;
 }
@@ -621,6 +627,7 @@ footer {
     }
 
     .course-main {
+        width: 100%;
         height: calc(100vh - 0rem);
         margin-left: 0;
     }
