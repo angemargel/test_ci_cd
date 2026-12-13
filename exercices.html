@@ -156,47 +156,51 @@ GROUP BY ...;</code></pre>
                     <p class="lesson-kicker">Solutions</p>
                     <h1>Corrigés</h1>
                     <div class="correction-grid">
-                        <details class="correction">
-                            <summary>1 — Afficher tous les élèves</summary>
-                            <pre><code>SELECT * FROM eleves;</code></pre>
-                        </details>
-                        <details class="correction">
-                            <summary>2 — Ajouter un élève</summary>
-                            <pre><code>INSERT INTO eleves (nom, prenom, date_naissance)
-VALUES ('Akpabé', 'Maya', '2013-03-15');</code></pre>
-                        </details>
-                        <details class="correction">
-                            <summary>3 — Filtrer les élèves</summary>
-                            <pre><code>SELECT * FROM eleves
+                        <div class="correction-column">
+                            <details class="correction">
+                                <summary>1 — Afficher tous les élèves</summary>
+                                <pre><code>SELECT * FROM eleves;</code></pre>
+                            </details>
+                            <details class="correction">
+                                <summary>3 — Filtrer les élèves</summary>
+                                <pre><code>SELECT * FROM eleves
 WHERE prenom = 'Sènami';</code></pre>
-                        </details>
-                        <details class="correction">
-                            <summary>4 — Trier les élèves</summary>
-                            <pre><code>SELECT * FROM eleves
-ORDER BY nom;</code></pre>
-                        </details>
-                        <details class="correction">
-                            <summary>5 — Compter les inscriptions</summary>
-                            <pre><code>SELECT COUNT(*) AS nombre_eleves
+                            </details>
+                            <details class="correction">
+                                <summary>5 — Compter les inscriptions</summary>
+                                <pre><code>SELECT COUNT(*) AS nombre_eleves
 FROM eleves;</code></pre>
-                        </details>
-                        <details class="correction">
-                            <summary>6 — Modifier un prénom</summary>
-                            <pre><code>UPDATE eleves
-SET prenom = 'Sénami'
-WHERE id = 1;</code></pre>
-                        </details>
-                        <details class="correction">
-                            <summary>7 — Compter les prénoms</summary>
-                            <pre><code>SELECT prenom, COUNT(*) AS nombre_eleves
+                            </details>
+                            <details class="correction">
+                                <summary>7 — Compter les prénoms</summary>
+                                <pre><code>SELECT prenom, COUNT(*) AS nombre_eleves
 FROM eleves
 GROUP BY prenom;</code></pre>
-                        </details>
-                        <details class="correction">
-                            <summary>8 — Supprimer une inscription</summary>
-                            <pre><code>DELETE FROM eleves
+                            </details>
+                        </div>
+                        <div class="correction-column">
+                            <details class="correction">
+                                <summary>2 — Ajouter un élève</summary>
+                                <pre><code>INSERT INTO eleves (nom, prenom, date_naissance)
+VALUES ('Akpabé', 'Maya', '2013-03-15');</code></pre>
+                            </details>
+                            <details class="correction">
+                                <summary>4 — Trier les élèves</summary>
+                                <pre><code>SELECT * FROM eleves
+ORDER BY nom;</code></pre>
+                            </details>
+                            <details class="correction">
+                                <summary>6 — Modifier un prénom</summary>
+                                <pre><code>UPDATE eleves
+SET prenom = 'Sénami'
+WHERE id = 1;</code></pre>
+                            </details>
+                            <details class="correction">
+                                <summary>8 — Supprimer une inscription</summary>
+                                <pre><code>DELETE FROM eleves
 WHERE id = 4;</code></pre>
-                        </details>
+                            </details>
+                        </div>
                     </div>
                 </section>
             </article>
