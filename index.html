@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>SQL et CRUD : inscrire les élèves en 5e</title>
+        <style>
+            :root {
+                --bg: #fbfbf6;
+                --line: #d5dcf0;
+                --ink: #1b1f2a;
+                --blue: #1f3a8a;
+                --red: #d24b4b;
+                --code: #eef1fb;
+                --muted: #5a6275;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #1e2a25;
+                    --line: #2b3b34;
+                    --ink: #eef0e6;
+                    --blue: #a9c4ff;
+                    --red: #ff8d8d;
+                    --code: #16201c;
+                    --muted: #aab5ad;
+                }
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--ink);
+                font: 1.05rem/1.7 Georgia, "Times New Roman", serif;
+                background-image: repeating-linear-gradient(
+                    to bottom,
+                    transparent 0,
+                    transparent 1.69rem,
+                    var(--line) 1.69rem,
+                    var(--line) 1.7rem
+                );
+            }
+
+            main {
+                max-width: 46rem;
+                margin: 0 auto;
+                padding: 2.5rem 1.25rem 4rem 2rem;
+                border-left: 2px solid var(--red);
+                margin-left: max(1rem, calc(50% - 23rem));
+            }
+
+            h1 {
+                font-size: clamp(1.9rem, 5vw, 2.8rem);
+                line-height: 1.15;
+                color: var(--blue);
+                margin: 0 0 0.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                color: var(--blue);
+                margin: 3rem 0 0.5rem;
+            }
+
+            .lead {
+                color: var(--muted);
+                font-style: italic;
+            }
+
+            code,
+            pre {
+                font-family: ui-monospace, Menlo, Consolas, monospace;
+                font-size: 0.92rem;
+            }
+
+            pre {
+                background: var(--code);
+                border-left: 4px solid var(--blue);
+                padding: 1rem;
+                overflow-x: auto;
+                line-height: 1.5;
+                margin: 1rem 0;
+                font-size: 0;
+            }
+
+            .code-line {
+                display: block;
+                font-size: 0.92rem;
+            }
+
+            .kw {
+                color: var(--blue);
+                font-weight: 700;
+            }
+
+            .cmt {
+                color: var(--muted);
+            }
+
+            .tablewrap {
+                overflow-x: auto;
+            }
+
+            table {
+                border-collapse: collapse;
+                background: var(--code);
+                margin: 0.5rem 0 1rem;
+                min-width: 20rem;
+            }
+
+            th,
+            td {
+                border: 1px solid var(--line);
+                padding: 0.35rem 0.8rem;
+                text-align: left;
+            }
+
+            th {
+                color: var(--blue);
+            }
+
+            .warn {
+                border: 2px solid var(--red);
+                padding: 0.8rem 1rem;
+                background: var(--bg);
+                margin-top: 1.5rem;
+            }
+
+            .warn strong {
+                color: var(--red);
+            }
+
+            footer {
+                margin-top: 3rem;
+                color: var(--muted);
+                font-size: 0.9rem;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>SQL et CRUD : inscrire les élèves en 5e</h1>
+            <p class="lead">
+                Une première leçon pour apprendre à parler à une base de données.
+            </p>
+
+            <h2>Qu’est-ce que SQL ?</h2>
+            <p>
+                <strong>SQL</strong> (<em>Structured Query Language</em>) est le langage qui
+                permet de poser des questions à une base de données et de lui donner des
+                ordres. Une base de données contient des <strong>tables</strong>, comme des
+                tableaux : chaque <strong>colonne</strong> est une information (le nom, la
+                classe…) et chaque <strong>ligne</strong> est un enregistrement (un élève).
+            </p>
+
+            <h2>Notre exemple : la classe de 5e</h2>
+            <p>Le collège veut gérer les inscriptions. On crée une table <code>eleves</code> :</p>
+            <pre>
+                <span class="code-line"><span class="kw">CREATE TABLE</span> eleves (</span>
+                <span class="code-line">  id     <span class="kw">INTEGER PRIMARY KEY</span>,  <span class="cmt">-- numéro unique de l’élève</span></span>
+                <span class="code-line">  nom    <span class="kw">TEXT NOT NULL</span>,</span>
+                <span class="code-line">  prenom <span class="kw">TEXT NOT NULL</span>,</span>
+                <span class="code-line">  classe <span class="kw">TEXT NOT NULL</span>          <span class="cmt">-- ex. '5e A'</span></span>
+                <span class="code-line">);</span>
+            </pre>
+
+            <h2>CRUD : les 4 opérations de base</h2>
+            <p>
+                CRUD est un acronyme : <strong>C</strong>reate, <strong>R</strong>ead,
+                <strong>U</strong>pdate, <strong>D</strong>elete. Presque toutes les
+                applications font ces quatre choses.
+            </p>
+
+            <h2>Create : inscrire un élève</h2>
+            <p>On ajoute une ligne avec <code>INSERT</code>.</p>
+            <pre>
+                <span class="code-line"><span class="kw">INSERT INTO</span> eleves (nom, prenom, classe)</span>
+                <span class="code-line"><span class="kw">VALUES</span> ('Houénou', 'Sènami', '5e A'),</span>
+                <span class="code-line">       ('Adjovi', 'Koffi', '5e A');</span>
+            </pre>
+
+            <h2>Read : consulter la liste</h2>
+            <p>
+                On lit les données avec <code>SELECT</code>. Le <code>WHERE</code> filtre les
+                lignes.
+            </p>
+            <pre>
+                <span class="code-line"><span class="kw">SELECT</span> * <span class="kw">FROM</span> eleves <span class="kw">WHERE</span> classe = '5e A';</span>
+            </pre>
+            <div class="tablewrap">
+                <table>
+                    <tr>
+                        <th>id</th>
+                        <th>nom</th>
+                        <th>prenom</th>
+                        <th>classe</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Houénou</td>
+                        <td>Sènami</td>
+                        <td>5e A</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Adjovi</td>
+                        <td>Koffi</td>
+                        <td>5e A</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h2>Update : changer un élève de classe</h2>
+            <p>Koffi passe de la 5e A à la 5e B. On modifie avec <code>UPDATE</code>.</p>
+            <pre>
+                <span class="code-line"><span class="kw">UPDATE</span> eleves</span>
+                <span class="code-line"> <span class="kw">SET</span> classe = '5e B'</span>
+                <span class="code-line"> <span class="kw">WHERE</span> id = 2;</span>
+            </pre>
+
+            <h2>Delete : supprimer une inscription</h2>
+            <p>Sènami quitte l’établissement. On supprime avec <code>DELETE</code>.</p>
+            <pre>
+                <span class="code-line"><span class="kw">DELETE FROM</span> eleves <span class="kw">WHERE</span> id = 1;</span>
+            </pre>
+
+            <div class="warn">
+                <strong>Attention au WHERE !</strong> Sans lui, <code>UPDATE</code> et
+                <code>DELETE</code> s’appliquent à <em>toutes</em> les lignes de la table.
+                Écrivez toujours le <code>WHERE</code> en premier.
+            </div>
+
+            <footer>
+                Page de démonstration pour un exercice CI/CD avec Docker, GitHub et Vercel.
+            </footer>
+        </main>
+    </body>
+</html>

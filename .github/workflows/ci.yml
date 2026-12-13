@@ -1,0 +1,30 @@
+# Nom affiché dans l'onglet "Actions" de GitHub
+name: CI
+
+# QUAND lancer le pipeline : à chaque push sur main, et à chaque pull request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: Test CI/CD
+    runs-on: ubuntu-latest   # GitHub nous prête un ordinateur Linux gratuit
+    steps:
+      # 1. Récupérer le code du dépôt sur cet ordinateur
+      - uses: actions/checkout@v4
+
+      # 2. Fabriquer l'image Docker à partir du Dockerfile
+      - name: Construire l'image Docker
+        run: docker build -t sql-5e .
+
+      # 3. Démarrer un conteneur (-d = en arrière-plan)
+      - name: Lancer le conteneur
+        run: docker run -d -p 8080:80 sql-5e
+
+      # 4. Vérifier que la page répond et contient le mot "CRUD"
+      - name: Tester que la page répond
+        run: |
+          sleep 3
+          curl --fail http://localhost:8080 | grep -q "CRUD"
