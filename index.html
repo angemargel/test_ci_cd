@@ -3,12 +3,12 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>SQL et CRUD : inscrire les élèves en 5e</title>
+        <title>SQL et CRUD : inscription des élèves</title>
         <link rel="stylesheet" href="styles.css">
     </head>
     <body class="course-page">
         <aside class="course-sidebar">
-            <a class="course-brand" href="index.html">SQL<span> / 5e</span></a>
+            <a class="course-brand" href="index.html">SQL<span> / Élèves</span></a>
             <nav class="course-nav" aria-label="Sommaire du cours">
                 <button class="course-link active" type="button" data-section="0">
                     <span>01</span> Accueil
@@ -58,13 +58,13 @@
             <article class="course-content">
                 <section class="lesson-section active" data-section="0">
                     <p class="lesson-kicker">Cours pratique</p>
-                    <h1>Inscrire les élèves en 5e</h1>
+                    <h1>Inscrire les élèves</h1>
                     <p class="lesson-lead">
                         Découvrez comment créer, consulter, modifier et supprimer des
                         inscriptions dans une base de données SQL.
                     </p>
                     <div class="lesson-cards">
-                        <div><strong>Base</strong><span>inscriptions_5e</span></div>
+                        <div><strong>Base</strong><span>inscriptions_eleves</span></div>
                         <div><strong>Table</strong><span>eleves</span></div>
                         <div><strong>Langage</strong><span>SQL</span></div>
                     </div>
@@ -74,7 +74,7 @@
                     <p class="lesson-kicker">Étape 1</p>
                     <h1>Préparer la base</h1>
                     <p>Créez une base destinée à gérer les inscriptions des élèves :</p>
-                    <pre><code>CREATE DATABASE inscriptions_5e;</code></pre>
+                    <pre><code>CREATE DATABASE inscriptions_eleves;</code></pre>
                     <div class="lesson-note">La base de données est une bibliothèque : les tables sont ses étagères.</div>
                 </section>
 
@@ -82,7 +82,7 @@
                     <p class="lesson-kicker">Étape 2</p>
                     <h1>Sélectionner la base</h1>
                     <p>Avant de créer les tables, indiquez à MySQL ou MariaDB quelle base utiliser :</p>
-                    <pre><code>USE inscriptions_5e;</code></pre>
+                    <pre><code>USE inscriptions_eleves;</code></pre>
                     <p>Dans phpMyAdmin, vous pouvez aussi choisir la base dans le menu latéral puis ouvrir l’onglet <strong>SQL</strong>.</p>
                 </section>
 
@@ -104,7 +104,7 @@
     id     INTEGER PRIMARY KEY,
     nom    TEXT NOT NULL,
     prenom TEXT NOT NULL,
-    classe TEXT NOT NULL
+    date_naissance TEXT
 );</code></pre>
                 </section>
 
@@ -117,18 +117,18 @@
                         <div><b>U</b><strong>Update</strong><span>Modifier</span></div>
                         <div><b>D</b><strong>Delete</strong><span>Supprimer</span></div>
                     </div>
-                    <pre><code>INSERT INTO eleves (nom, prenom, classe)
-VALUES ('Houénou', 'Sènami', '5e A');</code></pre>
+                    <pre><code>INSERT INTO eleves (nom, prenom, date_naissance)
+VALUES ('Houénou', 'Sènami', '2012-04-18');</code></pre>
                 </section>
 
                 <section class="lesson-section" data-section="6">
                     <p class="lesson-kicker">Lire et modifier</p>
                     <h1>Consulter puis corriger</h1>
                     <pre><code>SELECT * FROM eleves
-WHERE classe = '5e A';</code></pre>
+WHERE prenom = 'Sènami';</code></pre>
                     <pre><code>UPDATE eleves
-SET classe = '5e B'
-WHERE id = 2;</code></pre>
+SET prenom = 'Sénami'
+WHERE id = 1;</code></pre>
                 </section>
 
                 <section class="lesson-section" data-section="7">
