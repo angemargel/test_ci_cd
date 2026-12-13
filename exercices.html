@@ -6,167 +6,207 @@
         <title>Exercices SQL : élèves de 5e</title>
         <link rel="stylesheet" href="styles.css">
     </head>
-    <body>
-        <header class="site-header">
-            <nav class="nav" aria-label="Navigation principale">
-                <a class="brand" href="index.html">Cours SQL</a>
-                <div class="nav-links">
-                    <a href="index.html">Leçon</a>
-                    <a href="exercices.html" aria-current="page">Exercices</a>
-                </div>
+    <body class="course-page">
+        <aside class="course-sidebar">
+            <a class="course-brand" href="exercices.html">SQL<span> / 5e</span></a>
+            <nav class="course-nav" aria-label="Sommaire des exercices">
+                <button class="course-link active" type="button" data-section="0">
+                    <span>01</span> Exercice 1
+                </button>
+                <button class="course-link" type="button" data-section="1">
+                    <span>02</span> Exercice 2
+                </button>
+                <button class="course-link" type="button" data-section="2">
+                    <span>03</span> Exercice 3
+                </button>
+                <button class="course-link" type="button" data-section="3">
+                    <span>04</span> Exercice 4
+                </button>
+                <button class="course-link" type="button" data-section="4">
+                    <span>05</span> Exercice 5
+                </button>
+                <button class="course-link" type="button" data-section="5">
+                    <span>06</span> Exercice 6
+                </button>
+                <button class="course-link" type="button" data-section="6">
+                    <span>07</span> Exercice 7
+                </button>
+                <button class="course-link" type="button" data-section="7">
+                    <span>08</span> Exercice 8
+                </button>
+                <button class="course-link" type="button" data-section="8">
+                    <span>09</span> Corrigés
+                </button>
             </nav>
-        </header>
+            <a class="exercise-link" href="index.html">Retour au cours <span aria-hidden="true">→</span></a>
+        </aside>
 
-        <main>
-            <h1>Exercices SQL</h1>
-            <p class="lead">
-                Utilisez la base <code>inscriptions_5e</code> et la table
-                <code>eleves</code> pour pratiquer les opérations CRUD.
-            </p>
+        <main class="course-main">
+            <header class="course-topbar">
+                <span>Exercices SQL</span>
+                <div class="course-actions">
+                    <span class="progress-label" id="progress-label">1 / 9</span>
+                    <button class="student-profile" type="button" aria-label="Profil de l’étudiant">
+                        <span class="profile-avatar" aria-hidden="true">É</span>
+                        <span class="profile-details">
+                            <strong>Élève</strong>
+                            <span>Session active</span>
+                        </span>
+                    </button>
+                </div>
+            </header>
 
-            <h2>Données de départ</h2>
-            <pre><code>1, Houénou, Sènami, 5e A
-2, Adjovi, Koffi, 5e A
-3, Mensah, Afi, 5e B
-4, Dossou, Chloé, 5e C</code></pre>
+            <div class="course-progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
-            <article class="exercise" data-level="Facile">
-                <span class="level">Facile</span>
-                <h3>Exercice 1 — Afficher tous les élèves</h3>
-                <p>Écrivez une requête qui affiche toutes les lignes de la table <code>eleves</code>.</p>
-                <ol class="steps">
-                    <li>Utilisez l’opérateur <code>*</code>.</li>
-                    <li>Indiquez la table avec <code>FROM</code>.</li>
-                    <li>Terminez par un point-virgule.</li>
-                </ol>
-            </article>
+            <article class="course-content">
+                <section class="lesson-section active" data-section="0">
+                    <p class="lesson-kicker">Exercice facile</p>
+                    <h1>Afficher tous les élèves</h1>
+                    <p>Écrivez une requête qui affiche toutes les lignes de la table <code>eleves</code>.</p>
+                    <div class="exercise-tips">
+                        <span>Utilisez l’opérateur <code>*</code></span>
+                        <span>Indiquez la table avec <code>FROM</code></span>
+                        <span>Terminez par un point-virgule</span>
+                    </div>
+                </section>
 
-            <article class="exercise" data-level="Facile">
-                <span class="level">Facile</span>
-                <h3>Exercice 2 — Ajouter un élève</h3>
-                <p>
-                    Ajoutez une élève nommée <strong>Akpabé Maya</strong> en classe
-                    <strong>5e B</strong> avec une commande <code>INSERT</code>.
-                </p>
-            </article>
+                <section class="lesson-section" data-section="1">
+                    <p class="lesson-kicker">Exercice facile</p>
+                    <h1>Ajouter un élève</h1>
+                    <p>
+                        Ajoutez <strong>Akpabé Maya</strong> en classe <strong>5e B</strong>
+                        avec une commande <code>INSERT</code>.
+                    </p>
+                    <div class="lesson-note">N’oubliez pas de préciser les colonnes dans lesquelles insérer les valeurs.</div>
+                </section>
 
-            <article class="exercise" data-level="Facile">
-                <span class="level">Facile</span>
-                <h3>Exercice 3 — Filtrer une classe</h3>
-                <p>
-                    Affichez uniquement les élèves dont la classe est <code>5e A</code>.
-                    Utilisez <code>WHERE</code>.
-                </p>
-            </article>
-
-            <article class="exercise" data-level="Moyen">
-                <span class="level">Moyen</span>
-                <h3>Exercice 4 — Trier les élèves</h3>
-                <p>
-                    Affichez tous les élèves par ordre alphabétique de nom avec
-                    <code>ORDER BY</code>.
-                </p>
-            </article>
-
-            <article class="exercise" data-level="Moyen">
-                <span class="level">Moyen</span>
-                <h3>Exercice 5 — Compter les inscriptions</h3>
-                <p>
-                    Affichez le nombre total d’élèves enregistrés dans la table.
-                    Utilisez <code>COUNT(*)</code>.
-                </p>
-            </article>
-
-            <article class="exercise" data-level="Moyen">
-                <span class="level">Moyen</span>
-                <h3>Exercice 6 — Modifier une classe</h3>
-                <p>
-                    Faites passer l’élève dont l’identifiant est <code>3</code> de la
-                    <strong>5e B</strong> à la <strong>5e A</strong>.
-                    Utilisez <code>UPDATE</code> et n’oubliez pas <code>WHERE</code>.
-                </p>
-            </article>
-
-            <article class="exercise" data-level="Difficile">
-                <span class="level">Difficile</span>
-                <h3>Exercice 7 — Compter par classe</h3>
-                <p>
-                    Affichez le nombre d’élèves dans chaque classe avec
-                    <code>COUNT(*)</code>, <code>GROUP BY</code> et <code>classe</code>.
-                </p>
-            </article>
-
-            <article class="exercise" data-level="Difficile">
-                <span class="level">Difficile</span>
-                <h3>Exercice 8 — Supprimer une inscription</h3>
-                <p>
-                    Supprimez l’élève dont l’identifiant est <code>4</code>.
-                    Vérifiez d’abord son numéro avec un <code>SELECT</code>, puis utilisez
-                    <code>DELETE FROM</code> avec un <code>WHERE</code>.
-                </p>
-            </article>
-
-            <section class="corrections">
-                <h2>Corrigés des exercices</h2>
-                <p class="lead">
-                    Déroulez chaque corrigé après avoir essayé la requête par vous-même.
-                </p>
-
-                <details class="correction">
-                    <summary>Corrigé 1 — Afficher tous les élèves</summary>
-                    <pre><code>SELECT * FROM eleves;</code></pre>
-                </details>
-
-                <details class="correction">
-                    <summary>Corrigé 2 — Ajouter un élève</summary>
-                    <pre><code>INSERT INTO eleves (nom, prenom, classe)
-VALUES ('Akpabé', 'Maya', '5e B');</code></pre>
-                </details>
-
-                <details class="correction">
-                    <summary>Corrigé 3 — Filtrer une classe</summary>
+                <section class="lesson-section" data-section="2">
+                    <p class="lesson-kicker">Exercice facile</p>
+                    <h1>Filtrer une classe</h1>
+                    <p>
+                        Affichez uniquement les élèves dont la classe est <code>5e A</code>.
+                        Utilisez <code>WHERE</code>.
+                    </p>
                     <pre><code>SELECT * FROM eleves
-WHERE classe = '5e A';</code></pre>
-                </details>
+WHERE classe = '...';</code></pre>
+                </section>
 
-                <details class="correction">
-                    <summary>Corrigé 4 — Trier les élèves</summary>
+                <section class="lesson-section" data-section="3">
+                    <p class="lesson-kicker">Exercice moyen</p>
+                    <h1>Trier les élèves</h1>
+                    <p>
+                        Affichez tous les élèves par ordre alphabétique de nom avec
+                        <code>ORDER BY</code>.
+                    </p>
                     <pre><code>SELECT * FROM eleves
-ORDER BY nom;</code></pre>
-                </details>
+ORDER BY ...;</code></pre>
+                </section>
 
-                <details class="correction">
-                    <summary>Corrigé 5 — Compter les inscriptions</summary>
+                <section class="lesson-section" data-section="4">
+                    <p class="lesson-kicker">Exercice moyen</p>
+                    <h1>Compter les inscriptions</h1>
+                    <p>
+                        Affichez le nombre total d’élèves enregistrés dans la table.
+                        Utilisez <code>COUNT(*)</code>.
+                    </p>
                     <pre><code>SELECT COUNT(*) AS nombre_eleves
-FROM eleves;</code></pre>
-                </details>
+FROM ...;</code></pre>
+                </section>
 
-                <details class="correction">
-                    <summary>Corrigé 6 — Modifier une classe</summary>
-                    <pre><code>UPDATE eleves
-SET classe = '5e A'
-WHERE id = 3;</code></pre>
-                </details>
+                <section class="lesson-section" data-section="5">
+                    <p class="lesson-kicker">Exercice moyen</p>
+                    <h1>Modifier une classe</h1>
+                    <p>
+                        Faites passer l’élève dont l’identifiant est <code>3</code> de la
+                        <strong>5e B</strong> à la <strong>5e A</strong>.
+                    </p>
+                    <div class="lesson-warning">
+                        <strong>Attention au WHERE</strong>
+                        Sans lui, <code>UPDATE</code> modifierait toutes les lignes.
+                    </div>
+                </section>
 
-                <details class="correction">
-                    <summary>Corrigé 7 — Compter par classe</summary>
+                <section class="lesson-section" data-section="6">
+                    <p class="lesson-kicker">Exercice difficile</p>
+                    <h1>Compter par classe</h1>
+                    <p>
+                        Affichez le nombre d’élèves dans chaque classe avec
+                        <code>COUNT(*)</code> et <code>GROUP BY</code>.
+                    </p>
                     <pre><code>SELECT classe, COUNT(*) AS nombre_eleves
 FROM eleves
+GROUP BY ...;</code></pre>
+                </section>
+
+                <section class="lesson-section" data-section="7">
+                    <p class="lesson-kicker">Exercice difficile</p>
+                    <h1>Supprimer une inscription</h1>
+                    <p>
+                        Supprimez l’élève dont l’identifiant est <code>4</code>.
+                        Vérifiez d’abord son numéro avec un <code>SELECT</code>, puis utilisez
+                        <code>DELETE FROM</code>.
+                    </p>
+                    <div class="lesson-warning">
+                        <strong>Attention au WHERE</strong>
+                        Sans lui, <code>DELETE</code> supprimerait toutes les lignes.
+                    </div>
+                </section>
+
+                <section class="lesson-section" data-section="8">
+                    <p class="lesson-kicker">Solutions</p>
+                    <h1>Corrigés</h1>
+                    <div class="correction-grid">
+                        <details class="correction">
+                            <summary>1 — Afficher tous les élèves</summary>
+                            <pre><code>SELECT * FROM eleves;</code></pre>
+                        </details>
+                        <details class="correction">
+                            <summary>2 — Ajouter un élève</summary>
+                            <pre><code>INSERT INTO eleves (nom, prenom, classe)
+VALUES ('Akpabé', 'Maya', '5e B');</code></pre>
+                        </details>
+                        <details class="correction">
+                            <summary>3 — Filtrer une classe</summary>
+                            <pre><code>SELECT * FROM eleves
+WHERE classe = '5e A';</code></pre>
+                        </details>
+                        <details class="correction">
+                            <summary>4 — Trier les élèves</summary>
+                            <pre><code>SELECT * FROM eleves
+ORDER BY nom;</code></pre>
+                        </details>
+                        <details class="correction">
+                            <summary>5 — Compter les inscriptions</summary>
+                            <pre><code>SELECT COUNT(*) AS nombre_eleves
+FROM eleves;</code></pre>
+                        </details>
+                        <details class="correction">
+                            <summary>6 — Modifier une classe</summary>
+                            <pre><code>UPDATE eleves
+SET classe = '5e A'
+WHERE id = 3;</code></pre>
+                        </details>
+                        <details class="correction">
+                            <summary>7 — Compter par classe</summary>
+                            <pre><code>SELECT classe, COUNT(*) AS nombre_eleves
+FROM eleves
 GROUP BY classe;</code></pre>
-                </details>
-
-                <details class="correction">
-                    <summary>Corrigé 8 — Supprimer une inscription</summary>
-                    <pre><code>SELECT * FROM eleves WHERE id = 4;
-
-DELETE FROM eleves
+                        </details>
+                        <details class="correction">
+                            <summary>8 — Supprimer une inscription</summary>
+                            <pre><code>DELETE FROM eleves
 WHERE id = 4;</code></pre>
-                </details>
-            </section>
+                        </details>
+                    </div>
+                </section>
+            </article>
 
-            <footer>
-                Conseil : testez une requête sur une copie de la base avant de modifier les données.
-            </footer>
+            <nav class="lesson-pagination" aria-label="Navigation dans les exercices">
+                <button id="previous-button" type="button" disabled><span aria-hidden="true">←</span> Retour</button>
+                <button id="next-button" type="button">Suivant <span aria-hidden="true">→</span></button>
+            </nav>
         </main>
+
+        <script src="course.js" defer></script>
     </body>
 </html>

@@ -363,11 +363,66 @@ footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 4rem;
+    padding: 0 3.5rem;
     border-bottom: 1px solid #edf0ee;
     color: var(--muted);
     font-size: 0.82rem;
     font-weight: 700;
+}
+
+.course-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    white-space: nowrap;
+}
+
+.student-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.student-profile:hover .profile-avatar {
+    background: #d8e7df;
+}
+
+.profile-avatar {
+    display: grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border-radius: 50%;
+    background: #e5efea;
+    color: var(--sage-dark);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    text-align: left;
+}
+
+.profile-details strong {
+    color: var(--ink);
+    font-size: 0.82rem;
+}
+
+.profile-details span {
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 500;
 }
 
 .course-progress {
@@ -382,10 +437,10 @@ footer {
 }
 
 .course-content {
-    max-width: 48rem;
+    max-width: 70rem;
     width: 100%;
     margin: 0 auto;
-    padding: 2.5rem 3.5rem 1.5rem;
+    padding: 2.5rem clamp(2.5rem, 5vw, 5rem) 1.5rem;
     overflow: hidden;
 }
 
@@ -419,7 +474,7 @@ footer {
 }
 
 .lesson-lead {
-    max-width: 38rem;
+    max-width: 46rem;
     color: var(--muted);
     font-size: clamp(1.05rem, 1.5vw, 1.25rem);
 }
@@ -490,6 +545,42 @@ footer {
     font-size: 0.85rem;
 }
 
+.exercise-tips {
+    display: grid;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+}
+
+.exercise-tips span {
+    border-left: 3px solid var(--sage);
+    border-radius: 0.45rem;
+    padding: 0.75rem 1rem;
+    background: #f1f5f3;
+}
+
+.correction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.correction-grid .correction {
+    min-width: 0;
+    margin: 0;
+}
+
+.correction-grid .correction summary {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.84rem;
+}
+
+.correction-grid .correction pre {
+    max-height: 8rem;
+    margin: 0.55rem;
+    padding: 0.65rem;
+    font-size: 0.75rem;
+}
+
 .lesson-pagination {
     display: flex;
     align-items: center;
@@ -542,6 +633,10 @@ footer {
     .lesson-pagination {
         padding-left: 1.5rem;
         padding-right: 1.5rem;
+    }
+
+    .profile-details {
+        display: none;
     }
 
     .lesson-cards,
