@@ -27,4 +27,4 @@ jobs:
       - name: Tester que la page répond
         run: |
           sleep 3
-          curl --fail http://localhost:8080 | grep -q "CRUD"
+          curl --fail http://localhost:8080 | grep -q "INTROUVABLE"
