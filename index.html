@@ -148,6 +148,29 @@
                 Une première leçon pour apprendre à parler à une base de données.
             </p>
 
+            <h2>Préparer la base de données</h2>
+            <p>
+                Dans <strong>MySQL</strong> ou <strong>MariaDB</strong>, commencez par créer
+                une nouvelle base de données destinée à l’exemple des élèves de 5e :
+            </p>
+            <pre>
+                <span class="code-line"><span class="kw">CREATE DATABASE</span> inscriptions_5e;</span>
+            </pre>
+
+            <h2>Sélectionner la nouvelle base de données</h2>
+            <p>
+                Une fois la base créée, il faut la sélectionner avant de créer les tables.
+                Toutes les commandes suivantes seront alors exécutées dans
+                <code>inscriptions_5e</code> :
+            </p>
+            <pre>
+                <span class="code-line"><span class="kw">USE</span> inscriptions_5e;</span>
+            </pre>
+            <p>
+                Vous pouvez aussi sélectionner la base dans le menu latéral de phpMyAdmin,
+                puis cliquer sur l’onglet <strong>SQL</strong>.
+            </p>
+
             <h2>Qu’est-ce que SQL ?</h2>
             <p>
                 <strong>SQL</strong> (<em>Structured Query Language</em>) est le langage qui
