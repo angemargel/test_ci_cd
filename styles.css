@@ -130,6 +130,12 @@ pre {
     margin: 1rem 0;
 }
 
+pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
 .code-line {
     display: block;
     font-size: 0.9rem;
@@ -263,5 +269,288 @@ footer {
         margin: 1rem;
         padding: 1.5rem;
         border-radius: 1rem;
+    }
+}
+
+/* Documentation course layout */
+.course-page {
+    height: 100vh;
+    overflow: hidden;
+    background: #f6f8f7;
+}
+
+.course-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 17rem;
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 1.25rem;
+    background: #263b34;
+    color: #fff;
+}
+
+.course-brand {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin: 0.15rem 0.55rem 2rem;
+}
+
+.course-brand span {
+    color: #acc6bb;
+}
+
+.course-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+}
+
+.course-link {
+    width: 100%;
+    border: 0;
+    border-radius: 0.65rem;
+    padding: 0.68rem 0.75rem;
+    background: transparent;
+    color: #dce7e2;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.course-link span {
+    display: inline-block;
+    width: 2rem;
+    color: #91aa9f;
+    font-size: 0.78rem;
+}
+
+.course-link:hover,
+.course-link.active {
+    background: #3a554b;
+    color: #fff;
+}
+
+.course-link.active {
+    box-shadow: inset 3px 0 #b6d1c4;
+}
+
+.exercise-link {
+    margin-top: auto;
+    border-top: 1px solid #496158;
+    padding: 1.2rem 0.55rem 0.2rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.exercise-link span {
+    float: right;
+}
+
+.course-main {
+    height: 100vh;
+    margin-left: 17rem;
+    display: grid;
+    grid-template-rows: 3.5rem 0.25rem minmax(0, 1fr) 5.25rem;
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.course-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4rem;
+    border-bottom: 1px solid #edf0ee;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.course-progress {
+    background: #edf0ee;
+}
+
+.course-progress span {
+    display: block;
+    height: 100%;
+    background: #78928a;
+    transition: width 180ms ease;
+}
+
+.course-content {
+    max-width: 48rem;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.5rem 3.5rem 1.5rem;
+    overflow: hidden;
+}
+
+.lesson-section {
+    display: none;
+}
+
+.lesson-section.active {
+    display: block;
+    animation: lesson-in 180ms ease-out;
+}
+
+@keyframes lesson-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.lesson-kicker {
+    margin: 0 0 0.5rem;
+    color: #78928a;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.lesson-section h1 {
+    max-width: none;
+    margin: 0 0 1rem;
+    font-size: clamp(2.1rem, 4vw, 3.7rem);
+}
+
+.lesson-lead {
+    max-width: 38rem;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+}
+
+.lesson-cards,
+.crud-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin-top: 1.7rem;
+}
+
+.lesson-cards div,
+.crud-grid div {
+    min-height: 6.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    padding: 1rem;
+    background: #fbfcfb;
+}
+
+.lesson-cards strong,
+.lesson-cards span,
+.crud-grid strong,
+.crud-grid span {
+    display: block;
+}
+
+.lesson-cards strong {
+    color: var(--sage-dark);
+}
+
+.lesson-cards span {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.lesson-note,
+.lesson-warning {
+    border-left: 4px solid #78928a;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: #f1f5f3;
+}
+
+.lesson-warning {
+    border-left-color: #d89b78;
+    background: #fff8f3;
+}
+
+.crud-grid {
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0 0 1.2rem;
+}
+
+.crud-grid div {
+    min-height: 5.8rem;
+}
+
+.crud-grid b {
+    display: block;
+    color: #78928a;
+    font-size: 1.3rem;
+}
+
+.crud-grid span {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.lesson-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 4rem;
+    border-top: 1px solid #edf0ee;
+}
+
+.lesson-pagination button {
+    min-width: 8.2rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.75rem 1.1rem;
+    background: var(--surface);
+    color: var(--ink);
+    font: 700 0.92rem "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+}
+
+.lesson-pagination button:last-child {
+    border-color: var(--sage-dark);
+    background: var(--sage-dark);
+    color: #fff;
+}
+
+.lesson-pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.38;
+}
+
+@media (max-width: 800px) {
+    .course-sidebar {
+        display: none;
+    }
+
+    .course-page {
+        overflow: hidden;
+    }
+
+    .course-main {
+        height: calc(100vh - 0rem);
+        margin-left: 0;
+    }
+
+    .course-content {
+        padding: 1.5rem;
+    }
+
+    .course-topbar,
+    .lesson-pagination {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    .lesson-cards,
+    .crud-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lesson-cards div,
+    .crud-grid div {
+        min-height: 4.8rem;
     }
 }

@@ -6,134 +6,139 @@
         <title>SQL et CRUD : inscrire les élèves en 5e</title>
         <link rel="stylesheet" href="styles.css">
     </head>
-    <body>
-        <header class="site-header">
-            <nav class="nav" aria-label="Navigation principale">
-                <a class="brand" href="index.html">Cours SQL</a>
-                <div class="nav-links">
-                    <a href="index.html" aria-current="page">Leçon</a>
-                    <a href="exercices.html">Exercices</a>
-                </div>
+    <body class="course-page">
+        <aside class="course-sidebar">
+            <a class="course-brand" href="index.html">SQL<span> / 5e</span></a>
+            <nav class="course-nav" aria-label="Sommaire du cours">
+                <button class="course-link active" type="button" data-section="0">
+                    <span>01</span> Accueil
+                </button>
+                <button class="course-link" type="button" data-section="1">
+                    <span>02</span> Préparer
+                </button>
+                <button class="course-link" type="button" data-section="2">
+                    <span>03</span> Sélectionner
+                </button>
+                <button class="course-link" type="button" data-section="3">
+                    <span>04</span> Comprendre SQL
+                </button>
+                <button class="course-link" type="button" data-section="4">
+                    <span>05</span> Créer une table
+                </button>
+                <button class="course-link" type="button" data-section="5">
+                    <span>06</span> CRUD
+                </button>
+                <button class="course-link" type="button" data-section="6">
+                    <span>07</span> Lire et modifier
+                </button>
+                <button class="course-link" type="button" data-section="7">
+                    <span>08</span> Supprimer
+                </button>
             </nav>
-        </header>
-        <main>
-            <h1>SQL et CRUD : inscrire les élèves en 5e</h1>
-            <p class="lead">
-                Une première leçon pour apprendre à parler à une base de données.
-            </p>
+            <a class="exercise-link" href="exercices.html">Passer aux exercices <span aria-hidden="true">→</span></a>
+        </aside>
 
-            <h2>Préparer la base de données</h2>
-            <p>
-                Dans <strong>MySQL</strong> ou <strong>MariaDB</strong>, commencez par créer
-                une nouvelle base de données destinée à l’exemple des élèves de 5e :
-            </p>
-            <pre>
-                <span class="code-line"><span class="kw">CREATE DATABASE</span> inscriptions_5e;</span>
-            </pre>
+        <main class="course-main">
+            <header class="course-topbar">
+                <span>Documentation SQL</span>
+                <span id="progress-label">1 / 8</span>
+            </header>
 
-            <h2>Sélectionner la nouvelle base de données</h2>
-            <p>
-                Une fois la base créée, il faut la sélectionner avant de créer les tables.
-                Toutes les commandes suivantes seront alors exécutées dans
-                <code>inscriptions_5e</code> :
-            </p>
-            <pre>
-                <span class="code-line"><span class="kw">USE</span> inscriptions_5e;</span>
-            </pre>
-            <p>
-                Vous pouvez aussi sélectionner la base dans le menu latéral de phpMyAdmin,
-                puis cliquer sur l’onglet <strong>SQL</strong>.
-            </p>
+            <div class="course-progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
-            <h2>Qu’est-ce que SQL ?</h2>
-            <p>
-                <strong>SQL</strong> (<em>Structured Query Language</em>) est le langage qui
-                permet de poser des questions à une base de données et de lui donner des
-                ordres. Une base de données contient des <strong>tables</strong>, comme des
-                tableaux : chaque <strong>colonne</strong> est une information (le nom, la
-                classe…) et chaque <strong>ligne</strong> est un enregistrement (un élève).
-            </p>
+            <article class="course-content">
+                <section class="lesson-section active" data-section="0">
+                    <p class="lesson-kicker">Cours pratique</p>
+                    <h1>Inscrire les élèves en 5e</h1>
+                    <p class="lesson-lead">
+                        Découvrez comment créer, consulter, modifier et supprimer des
+                        inscriptions dans une base de données SQL.
+                    </p>
+                    <div class="lesson-cards">
+                        <div><strong>Base</strong><span>inscriptions_5e</span></div>
+                        <div><strong>Table</strong><span>eleves</span></div>
+                        <div><strong>Langage</strong><span>SQL</span></div>
+                    </div>
+                </section>
 
-            <h2>Notre exemple : la classe de 5e</h2>
-            <p>Le collège veut gérer les inscriptions. On crée une table <code>eleves</code> :</p>
-            <pre>
-                <span class="code-line"><span class="kw">CREATE TABLE</span> eleves (</span>
-                <span class="code-line">  id     <span class="kw">INTEGER PRIMARY KEY</span>,  <span class="cmt">-- numéro unique de l’élève</span></span>
-                <span class="code-line">  nom    <span class="kw">TEXT NOT NULL</span>,</span>
-                <span class="code-line">  prenom <span class="kw">TEXT NOT NULL</span>,</span>
-                <span class="code-line">  classe <span class="kw">TEXT NOT NULL</span>          <span class="cmt">-- ex. '5e A'</span></span>
-                <span class="code-line">);</span>
-            </pre>
+                <section class="lesson-section" data-section="1">
+                    <p class="lesson-kicker">Étape 1</p>
+                    <h1>Préparer la base</h1>
+                    <p>Créez une base destinée à gérer les inscriptions des élèves :</p>
+                    <pre><code>CREATE DATABASE inscriptions_5e;</code></pre>
+                    <div class="lesson-note">La base de données est une bibliothèque : les tables sont ses étagères.</div>
+                </section>
 
-            <h2>CRUD : les 4 opérations de base</h2>
-            <p>
-                CRUD est un acronyme : <strong>C</strong>reate, <strong>R</strong>ead,
-                <strong>U</strong>pdate, <strong>D</strong>elete. Presque toutes les
-                applications font ces quatre choses.
-            </p>
+                <section class="lesson-section" data-section="2">
+                    <p class="lesson-kicker">Étape 2</p>
+                    <h1>Sélectionner la base</h1>
+                    <p>Avant de créer les tables, indiquez à MySQL ou MariaDB quelle base utiliser :</p>
+                    <pre><code>USE inscriptions_5e;</code></pre>
+                    <p>Dans phpMyAdmin, vous pouvez aussi choisir la base dans le menu latéral puis ouvrir l’onglet <strong>SQL</strong>.</p>
+                </section>
 
-            <h2>Create : inscrire un élève</h2>
-            <p>On ajoute une ligne avec <code>INSERT</code>.</p>
-            <pre>
-                <span class="code-line"><span class="kw">INSERT INTO</span> eleves (nom, prenom, classe)</span>
-                <span class="code-line"><span class="kw">VALUES</span> ('Houénou', 'Sènami', '5e A'),</span>
-                <span class="code-line">       ('Adjovi', 'Koffi', '5e A');</span>
-            </pre>
+                <section class="lesson-section" data-section="3">
+                    <p class="lesson-kicker">Les fondamentaux</p>
+                    <h1>Qu’est-ce que SQL ?</h1>
+                    <p><strong>SQL</strong> signifie <em>Structured Query Language</em>. Il permet de poser des questions à une base et de lui donner des ordres.</p>
+                    <div class="lesson-cards">
+                        <div><strong>Base</strong><span>Contient les tables</span></div>
+                        <div><strong>Table</strong><span>Organise les données</span></div>
+                        <div><strong>Ligne</strong><span>Décrit un élève</span></div>
+                    </div>
+                </section>
 
-            <h2>Read : consulter la liste</h2>
-            <p>
-                On lit les données avec <code>SELECT</code>. Le <code>WHERE</code> filtre les
-                lignes.
-            </p>
-            <pre>
-                <span class="code-line"><span class="kw">SELECT</span> * <span class="kw">FROM</span> eleves <span class="kw">WHERE</span> classe = '5e A';</span>
-            </pre>
-            <div class="tablewrap">
-                <table>
-                    <tr>
-                        <th>id</th>
-                        <th>nom</th>
-                        <th>prenom</th>
-                        <th>classe</th>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td>Houénou</td>
-                        <td>Sènami</td>
-                        <td>5e A</td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>Adjovi</td>
-                        <td>Koffi</td>
-                        <td>5e A</td>
-                    </tr>
-                </table>
-            </div>
+                <section class="lesson-section" data-section="4">
+                    <p class="lesson-kicker">Structure</p>
+                    <h1>Créer une table</h1>
+                    <pre><code>CREATE TABLE eleves (
+    id     INTEGER PRIMARY KEY,
+    nom    TEXT NOT NULL,
+    prenom TEXT NOT NULL,
+    classe TEXT NOT NULL
+);</code></pre>
+                </section>
 
-            <h2>Update : changer un élève de classe</h2>
-            <p>Koffi passe de la 5e A à la 5e B. On modifie avec <code>UPDATE</code>.</p>
-            <pre>
-                <span class="code-line"><span class="kw">UPDATE</span> eleves</span>
-                <span class="code-line"> <span class="kw">SET</span> classe = '5e B'</span>
-                <span class="code-line"> <span class="kw">WHERE</span> id = 2;</span>
-            </pre>
+                <section class="lesson-section" data-section="5">
+                    <p class="lesson-kicker">CRUD</p>
+                    <h1>Les quatre opérations</h1>
+                    <div class="crud-grid">
+                        <div><b>C</b><strong>Create</strong><span>Ajouter</span></div>
+                        <div><b>R</b><strong>Read</strong><span>Lire</span></div>
+                        <div><b>U</b><strong>Update</strong><span>Modifier</span></div>
+                        <div><b>D</b><strong>Delete</strong><span>Supprimer</span></div>
+                    </div>
+                    <pre><code>INSERT INTO eleves (nom, prenom, classe)
+VALUES ('Houénou', 'Sènami', '5e A');</code></pre>
+                </section>
 
-            <h2>Delete : supprimer une inscription</h2>
-            <p>Sènami quitte l’établissement. On supprime avec <code>DELETE</code>.</p>
-            <pre>
-                <span class="code-line"><span class="kw">DELETE FROM</span> eleves <span class="kw">WHERE</span> id = 1;</span>
-            </pre>
+                <section class="lesson-section" data-section="6">
+                    <p class="lesson-kicker">Lire et modifier</p>
+                    <h1>Consulter puis corriger</h1>
+                    <pre><code>SELECT * FROM eleves
+WHERE classe = '5e A';</code></pre>
+                    <pre><code>UPDATE eleves
+SET classe = '5e B'
+WHERE id = 2;</code></pre>
+                </section>
 
-            <div class="warn">
-                <strong>Attention au WHERE !</strong> Sans lui, <code>UPDATE</code> et
-                <code>DELETE</code> s’appliquent à <em>toutes</em> les lignes de la table.
-                Écrivez toujours le <code>WHERE</code> en premier.
-            </div>
+                <section class="lesson-section" data-section="7">
+                    <p class="lesson-kicker">Dernière opération</p>
+                    <h1>Supprimer une inscription</h1>
+                    <pre><code>DELETE FROM eleves WHERE id = 1;</code></pre>
+                    <div class="lesson-warning">
+                        <strong>Attention au WHERE</strong>
+                        Sans lui, <code>UPDATE</code> et <code>DELETE</code> peuvent modifier toutes les lignes.
+                    </div>
+                </section>
+            </article>
 
-            <footer>
-                Page de démonstration pour un exercice CI/CD avec Docker, GitHub et Vercel.
-            </footer>
+            <nav class="lesson-pagination" aria-label="Navigation dans le cours">
+                <button id="previous-button" type="button" disabled><span aria-hidden="true">←</span> Retour</button>
+                <button id="next-button" type="button">Suivant <span aria-hidden="true">→</span></button>
+            </nav>
         </main>
+
+        <script src="course.js" defer></script>
     </body>
 </html>

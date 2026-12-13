@@ -25,10 +25,10 @@
             </p>
 
             <h2>Données de départ</h2>
-            <pre>1, Houénou, Sènami, 5e A
+            <pre><code>1, Houénou, Sènami, 5e A
 2, Adjovi, Koffi, 5e A
 3, Mensah, Afi, 5e B
-4, Dossou, Chloé, 5e C</pre>
+4, Dossou, Chloé, 5e C</code></pre>
 
             <article class="exercise" data-level="Facile">
                 <span class="level">Facile</span>
@@ -108,57 +108,59 @@
 
             <section class="corrections">
                 <h2>Corrigés des exercices</h2>
-                <p class="lead">Déroulez chaque corrigé après avoir essayé la requête par vous-même.</p>
+                <p class="lead">
+                    Déroulez chaque corrigé après avoir essayé la requête par vous-même.
+                </p>
 
                 <details class="correction">
                     <summary>Corrigé 1 — Afficher tous les élèves</summary>
-                    <pre>SELECT * FROM eleves;</pre>
+                    <pre><code>SELECT * FROM eleves;</code></pre>
                 </details>
 
                 <details class="correction">
                     <summary>Corrigé 2 — Ajouter un élève</summary>
-                    <pre>INSERT INTO eleves (nom, prenom, classe)
-VALUES ('Akpabé', 'Maya', '5e B');</pre>
+                    <pre><code>INSERT INTO eleves (nom, prenom, classe)
+VALUES ('Akpabé', 'Maya', '5e B');</code></pre>
                 </details>
 
                 <details class="correction">
                     <summary>Corrigé 3 — Filtrer une classe</summary>
-                    <pre>SELECT * FROM eleves
-WHERE classe = '5e A';</pre>
+                    <pre><code>SELECT * FROM eleves
+WHERE classe = '5e A';</code></pre>
                 </details>
 
                 <details class="correction">
                     <summary>Corrigé 4 — Trier les élèves</summary>
-                    <pre>SELECT * FROM eleves
-ORDER BY nom;</pre>
+                    <pre><code>SELECT * FROM eleves
+ORDER BY nom;</code></pre>
                 </details>
 
                 <details class="correction">
                     <summary>Corrigé 5 — Compter les inscriptions</summary>
-                    <pre>SELECT COUNT(*) AS nombre_eleves
-FROM eleves;</pre>
+                    <pre><code>SELECT COUNT(*) AS nombre_eleves
+FROM eleves;</code></pre>
                 </details>
 
                 <details class="correction">
                     <summary>Corrigé 6 — Modifier une classe</summary>
-                    <pre>UPDATE eleves
+                    <pre><code>UPDATE eleves
 SET classe = '5e A'
-WHERE id = 3;</pre>
+WHERE id = 3;</code></pre>
                 </details>
 
                 <details class="correction">
                     <summary>Corrigé 7 — Compter par classe</summary>
-                    <pre>SELECT classe, COUNT(*) AS nombre_eleves
+                    <pre><code>SELECT classe, COUNT(*) AS nombre_eleves
 FROM eleves
-GROUP BY classe;</pre>
+GROUP BY classe;</code></pre>
                 </details>
 
                 <details class="correction">
                     <summary>Corrigé 8 — Supprimer une inscription</summary>
-                    <pre>SELECT * FROM eleves WHERE id = 4;
+                    <pre><code>SELECT * FROM eleves WHERE id = 4;
 
 DELETE FROM eleves
-WHERE id = 4;</pre>
+WHERE id = 4;</code></pre>
                 </details>
             </section>
 
